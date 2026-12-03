@@ -4,5 +4,6 @@ export type RootStackParamList = {
   Home: undefined;
   ShoppingList: undefined;
   AddItem: undefined;
+   EditItem: { itemId: string };
   Settings: undefined;
 };
