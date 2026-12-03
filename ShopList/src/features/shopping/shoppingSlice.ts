@@ -31,6 +31,20 @@ const shoppingSlice = createSlice({
         state.items.unshift(action.payload);
       },
     },
+    updateItem(state, action: PayloadAction<{
+  id: string;
+  name: string;
+  quantity: number;
+}>) {
+  const item = state.items.find(
+    item => item.id === action.payload.id
+  );
+
+  if (item) {
+    item.name = action.payload.name;
+    item.quantity = action.payload.quantity;
+  }
+},
 
     toggleItem(state, action: PayloadAction<string>) {
       const item = state.items.find(i => i.id === action.payload);
@@ -53,6 +67,7 @@ const shoppingSlice = createSlice({
 
 export const {
   addItem,
+  updateItem,
   toggleItem,
   deleteItem,
   clearPurchased,
