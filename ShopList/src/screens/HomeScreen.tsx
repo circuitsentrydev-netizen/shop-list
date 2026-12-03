@@ -26,6 +26,13 @@ export default function HomeScreen({ navigation }: any) {
         </Pressable>
       </View>
 
+      <Pressable
+        style={styles.backButton}
+        onPress={() => navigation.replace('Welcome')}
+      >
+        <Text style={styles.backText}>← Back to Welcome</Text>
+      </Pressable>
+
       <View style={styles.card}>
         <Text style={styles.label}>MY SHOPPING LIST</Text>
         <Text style={styles.title}>Stay organised.</Text>
@@ -76,7 +83,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 35,
+    marginBottom: 20,
   },
   logo: {
     fontSize: 30,
@@ -90,6 +97,16 @@ const styles = StyleSheet.create({
   settings: {
     fontSize: 25,
     color: Colors.primary,
+  },
+  backButton: {
+    marginBottom: 22,
+    alignSelf: 'flex-start',
+    paddingVertical: 8,
+  },
+  backText: {
+    color: Colors.primary,
+    fontWeight: '700',
+    fontSize: 14,
   },
   card: {
     backgroundColor: Colors.white,

@@ -67,7 +67,7 @@ const shoppingSlice = createSlice({
 
 export const {
   addItem,
-  updateItem,
+    updateItem,
   toggleItem,
   deleteItem,
   clearPurchased,
