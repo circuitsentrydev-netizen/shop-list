@@ -10,8 +10,8 @@ import {
   PURGE,
   REGISTER,
 } from 'redux-persist';
-
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import shoppingReducer from '../features/shopping/shoppingSlice';
 
 const rootReducer = combineReducers({
@@ -19,20 +19,16 @@ const rootReducer = combineReducers({
 });
 
 const persistConfig = {
-  key: 'root',
+  key: 'shoplist-root',
   storage: AsyncStorage,
   whitelist: ['shopping'],
 };
 
-const persistedReducer = persistReducer(
-  persistConfig,
-  rootReducer
-);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
   reducer: persistedReducer,
-
-  middleware: (getDefaultMiddleware) =>
+  middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
       serializableCheck: {
         ignoredActions: [
